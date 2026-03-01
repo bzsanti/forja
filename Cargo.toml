@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/forja_core",
+    "crates/forja_mcp",
+    "crates/forja_a2a",
+    "crates/forja_azure",
+    "crates/forja_openai",
+    "crates/forja_anthropic",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/bzsanti/forja"
+homepage = "https://github.com/bzsanti/forja"
+keywords = ["ai", "agents", "framework", "orchestration", "mcp"]
+categories = ["asynchronous"]
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Streaming
+futures = "0.3"
+tokio-stream = "0.1"
+
+# Async traits
+async-trait = "0.1"
+
+# Error handling
+thiserror = "2"
+
+# Logging
+tracing = "0.1"
+
+# Testing
+wiremock = "0.6"
